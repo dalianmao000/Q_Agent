@@ -1,0 +1,74 @@
+{
+  "failure_modes": [
+    {
+      "id": "FM001",
+      "name": "Temperature Excursion",
+      "description": "工艺温度超出正常范围",
+      "typical_signatures": ["temp_2200 > 2350", "temp_2200 < 2050"],
+      "affected_process": ["CVD", "Annealing"],
+      "severity": "high",
+      "recommended_actions": [
+        "Check heater elements",
+        "Review temperature controller calibration",
+        "Inspect thermalcouple positioning"
+      ]
+    },
+    {
+      "id": "FM002",
+      "name": "Pressure Drift",
+      "description": "腔室压力缓慢漂移",
+      "typical_signatures": ["pressure trend increasing", "pressure_150 > 160"],
+      "affected_process": ["Etch", "Deposition"],
+      "severity": "medium",
+      "recommended_actions": [
+        "Check pump performance",
+        "Inspect chamber seals",
+        "Review throttle valve operation"
+      ]
+    },
+    {
+      "id": "FM003",
+      "name": "Particle Contamination",
+      "description": "颗粒污染导致的良率下降",
+      "typical_signatures": ["defect_density > 10", "spatial_clustering"],
+      "affected_process": ["CMP", "Clean"],
+      "severity": "high",
+      "recommended_actions": [
+        "Inspect chamber walls",
+        "Check chemical filters",
+        "Review cleaning procedure"
+      ]
+    },
+    {
+      "id": "FM004",
+      "name": "Deposition Rate Variation",
+      "description": "薄膜沉积速率异常",
+      "typical_signatures": ["thickness_deviation > 10%", "uniformity_degradation"],
+      "affected_process": ["PVD", "CVD"],
+      "severity": "medium",
+      "recommended_actions": [
+        "Check target material",
+        "Review power settings",
+        "Inspect gas flow ratios"
+      ]
+    },
+    {
+      "id": "FM005",
+      "name": "Pattern Shift",
+      "description": "光刻图案偏移",
+      "typical_signatures": ["overlay_error > 3nm", "CD_deviation > 5%"],
+      "affected_process": ["Lithography"],
+      "severity": "high",
+      "recommended_actions": [
+        "Check aligner calibration",
+        "Inspect reticle condition",
+        "Review stage positioning"
+      ]
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2026-05-22",
+    "total_modes": 5
+  }
+}
