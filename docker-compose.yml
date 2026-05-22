@@ -1,0 +1,26 @@
+version: '3.8'
+services:
+  mcp-mes:
+    build: ./mcp/mes_server
+    ports:
+      - "8001:8001"
+    environment:
+      - MES_DB_PATH=/data/mes.db
+
+  mcp-spc:
+    build: ./mcp/spc_server
+    ports:
+      - "8002:8002"
+    environment:
+      - SPC_DB_PATH=/data/spc.db
+
+  agent-runtime:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mcp-mes
+      - mcp-spc
+    environment:
+      - MES_SERVER_URL=http://mcp-mes:8001
+      - SPC_SERVER_URL=http://mcp-spc:8002
