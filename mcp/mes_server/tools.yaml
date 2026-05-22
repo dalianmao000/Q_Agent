@@ -1,0 +1,77 @@
+# MES MCP Server Tool Definitions
+
+tools:
+  - name: get_lot_info
+    description: Get detailed information about a specific lot
+    parameters:
+      type: object
+      properties:
+        lot_id:
+          type: string
+          description: Lot identifier
+      required: [lot_id]
+    returns:
+      type: object
+      properties:
+        lot_id: string
+        product_id: string
+        lot_status: string
+        creation_time: string
+        current_stage: string
+        wafer_count: integer
+
+  - name: get_lot_history
+    description: Get process history for a lot
+    parameters:
+      type: object
+      properties:
+        lot_id:
+          type: string
+          description: Lot identifier
+      required: [lot_id]
+    returns:
+      type: array
+      items:
+        type: object
+        properties:
+          step: string
+          equipment_id: string
+          start_time: string
+          end_time: string
+          status: string
+
+  - name: get_wafer_list
+    description: Get list of all wafers in a lot
+    parameters:
+      type: object
+      properties:
+        lot_id:
+          type: string
+          description: Lot identifier
+      required: [lot_id]
+    returns:
+      type: array
+
+  - name: get_wafer_details
+    description: Get detailed information about a specific wafer
+    parameters:
+      type: object
+      properties:
+        wafer_id:
+          type: string
+          description: Wafer identifier
+      required: [wafer_id]
+    returns:
+      type: object
+
+  - name: get_lot_parameters
+    description: Get process parameters for a lot
+    parameters:
+      type: object
+      properties:
+        lot_id:
+          type: string
+          description: Lot identifier
+      required: [lot_id]
+    returns:
+      type: array
