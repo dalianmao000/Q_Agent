@@ -1,0 +1,78 @@
+# Orchestrator Workflow Definition
+
+name: semiconductor_quality_workflow
+version: "1.0"
+
+states:
+  - name: IDLE
+    description: Initial state, waiting for data
+    on_event:
+      - event: DATA_ARRIVED
+        next_state: DATA_READY
+
+  - name: DATA_READY
+    description: Data received and validated
+    on_event:
+      - event: DATA_ARRIVED
+        action: start_detection
+        next_state: DETECTING
+
+  - name: DETECTING
+    description: Running anomaly detection
+    on_event:
+      - event: DETECTION_DONE
+        action: aggregate_results
+        next_state: RISK_SCORING
+
+  - name: RISK_SCORING
+    description: Calculating risk scores
+    on_event:
+      - event: RISK_SCORED
+        action: check_threshold
+        next_state: PENDING_APPROVAL
+
+  - name: PENDING_APPROVAL
+    description: Waiting for human approval
+    on_event:
+      - event: APPROVAL_GRANTED
+        next_state: APPROVED
+      - event: APPROVAL_REJECTED
+        next_state: REJECTED
+
+  - name: APPROVED
+    description: Approved, ready for action
+    on_event:
+      - event: RULE_DEPOSITED
+        next_state: COMPLETED
+
+  - name: REJECTED
+    description: Rejected, needs rework
+    on_event:
+      - event: DATA_ARRIVED
+        next_state: DETECTING
+
+  - name: COMPLETED
+    description: Workflow completed successfully
+    is_terminal: true
+
+  - name: FAILED
+    description: Workflow failed
+    is_terminal: true
+
+configuration:
+  auto_approve_threshold: 30.0
+  timeout_seconds: 300
+  max_retries: 3
+
+agents:
+  - name: DetectAgent
+    role: anomaly_detection
+    tools:
+      - pyod_plugin.detect_univariate
+      - pyod_plugin.detect_multivariate
+      - pyod_plugin.detect_trend
+
+  - name: RiskAgent
+    role: risk_assessment
+    tools:
+      - risk_scoring.topsis
