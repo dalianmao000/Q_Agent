@@ -33,4 +33,9 @@ class AgentMessage(BaseModel):
     context: AgentContext = Field(default_factory=AgentContext)
 
     def to_dict(self) -> Dict[str, Any]:
+        """Convert message to dictionary representation.
+
+        Note: This method is redundant with model_dump() but retained
+        for backward compatibility with existing message handling code.
+        """
         return self.model_dump()

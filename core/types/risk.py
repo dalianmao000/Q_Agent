@@ -30,7 +30,7 @@ class RiskAssessment(BaseModel):
     priority: Priority = Field(..., description="Priority level")
     contributing_anomalies: List[str] = Field(default_factory=list)
     recommendation: Recommendation = Field(..., description="Recommended action")
-    confidence: float = Field(..., ge=0.0, le=1.0)
+    confidence: float = Field(..., ge=0.0, le=1.0, description="Confidence in risk assessment")
     timestamp: datetime = Field(default_factory=datetime.now)
 
     def __str__(self) -> str:

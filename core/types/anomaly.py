@@ -2,7 +2,7 @@
 
 from datetime import datetime
 from enum import Enum
-from typing import Dict, List, Optional
+from typing import ClassVar, Dict, List, Optional
 from pydantic import BaseModel, Field
 
 
@@ -29,6 +29,8 @@ class Anomaly(BaseModel):
 
 class AnomalyList(BaseModel):
     """List of anomalies for a single analysis."""
+    HIGH_CONFIDENCE_THRESHOLD: ClassVar[float] = 0.7
+
     anomalies: List[Anomaly] = Field(default_factory=list)
     total_count: int = 0
     high_confidence_count: int = 0
@@ -36,7 +38,7 @@ class AnomalyList(BaseModel):
     def add(self, anomaly: Anomaly) -> None:
         self.anomalies.append(anomaly)
         self.total_count += 1
-        if anomaly.confidence >= 0.7:
+        if anomaly.confidence >= self.HIGH_CONFIDENCE_THRESHOLD:
             self.high_confidence_count += 1
 
     def get_by_type(self, anomaly_type: AnomalyType) -> List[Anomaly]:
