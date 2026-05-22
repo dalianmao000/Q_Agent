@@ -1,0 +1,67 @@
+# SPC MCP Server Tool Definitions
+
+tools:
+  - name: get_control_chart_data
+    description: Get SPC control chart data for a test item
+    parameters:
+      type: object
+      properties:
+        test_item:
+          type: string
+          description: Test item name
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+        equipment_id:
+          type: string
+      required: [test_item, start_time, end_time]
+    returns:
+      type: array
+      items:
+        type: object
+
+  - name: get_spc_alerts
+    description: Get SPC alerts for a product line
+    parameters:
+      type: object
+      properties:
+        product_line:
+          type: string
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+      required: [product_line]
+    returns:
+      type: array
+
+  - name: subscribe_alerts
+    description: Subscribe to real-time SPC alerts
+    parameters:
+      type: object
+      properties:
+        product_line:
+          type: string
+      required: [product_line]
+    returns:
+      type: async_iterator
+
+  - name: check_control_rules
+    description: Check SPC control rules (Western Electric rules)
+    parameters:
+      type: object
+      properties:
+        test_item:
+          type: string
+        values:
+          type: array
+          items:
+            type: number
+      required: [test_item, values]
+    returns:
+      type: object
