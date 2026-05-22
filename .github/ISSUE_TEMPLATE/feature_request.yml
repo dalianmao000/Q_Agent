@@ -1,0 +1,47 @@
+name: Feature Request
+description: Suggest an idea for this project
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Feature Description
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      placeholder: Describe the feature
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      placeholder: Why is this feature needed?
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Agents
+        - MCP Servers
+        - Plugins
+        - Skills
+        - Core
+        - Other
+
+  - type: checkboxes
+    id: readiness
+    attributes:
+      label: Readiness
+      options:
+        - label: I am willing to implement this feature
+        - label: I am willing to write tests for this feature
