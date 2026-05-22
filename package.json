@@ -1,0 +1,6 @@
+{
+  "name": "semiconductor-quality-agent",
+  "version": "0.1.0",
+  "description": "Node.js MCP Server placeholder",
+  "private": true
+}
