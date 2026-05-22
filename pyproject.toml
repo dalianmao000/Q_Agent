@@ -21,3 +21,7 @@ dev = [
     "pytest-asyncio>=0.21",
     "ruff>=0.1",
 ]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["core*", "agents*", "mcp*", "plugins*", "skills*"]
