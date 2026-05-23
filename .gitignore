@@ -54,6 +54,9 @@ data/
 # Docker
 .dockerignore
 
+# Notes (chat files from root directory)
+chat-*.txt
+
 # Misc
 *.bak
 *.tmp
